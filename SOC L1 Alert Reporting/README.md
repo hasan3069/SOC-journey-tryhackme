@@ -1,0 +1,328 @@
+# SOC L1 Alert Reporting
+
+## Overview
+
+This room introduces three important responsibilities that follow or support alert triage:
+
+1. **Alert Reporting** – documenting the investigation and its evidence.
+2. **Alert Escalation** – passing an alert to a senior analyst or responsible team when further investigation or action is needed.
+3. **Communication** – contacting other departments or relevant people to verify activity and coordinate investigation work.
+
+In the previous room, **SOC L1 Alert Triage**, you learned how to review alerts, investigate activity, and decide whether an alert is a True Positive or False Positive. This room explains how an L1 analyst shares the results and gets help when necessary.
+
+The general path is:
+
+**Alert received → L1 triage → Findings documented → Close or escalate → Communicate as required**
+
+Most alerts may be closed as False Positives or handled by L1 according to the SOC's procedures. Alerts involving real threats, uncertainty, complex activity, or actions outside L1 authority may need further review by L2 or another responsible team.
+
+---
+
+## 1. Alert Reporting
+
+### 1.1 What is alert reporting?
+
+**Alert Reporting** means recording the details of an alert investigation in a clear, organised, and useful format.
+
+Before closing an alert or passing it to L2, an L1 analyst may need to write a report. The amount of detail depends on the SOC team's standards, the alert severity, and the nature of the activity.
+
+A simple alert may only require a short comment. A serious True Positive usually needs a more detailed report containing the relevant evidence and investigation steps.
+
+### 1.2 Why is alert reporting important?
+
+A report helps other analysts understand what has already happened and what has already been checked.
+
+Good reporting:
+
+- Preserves the investigation findings.
+- Gives L2 the initial context for further analysis.
+- Reduces the need to repeat work from the beginning.
+- Helps the team understand why a verdict was selected.
+- Records relevant evidence, timestamps, and indicators.
+- Supports handover, incident response, and later review.
+
+### 1.3 What should an alert report contain?
+
+A useful report can include the following sections:
+
+| Section | What to include |
+|---|---|
+| Alert information | Alert name, ID or ticket reference, severity, and relevant timestamps. |
+| Affected entity | Username, hostname, device, cloud resource, or other affected asset. |
+| Alert summary | A short explanation of what triggered the alert. |
+| Investigation performed | Searches, logs, systems, and checks performed by the analyst. |
+| Evidence and findings | Relevant event details, IP addresses, file hashes, processes, URLs, and observations. |
+| Verdict | True Positive, False Positive, or another approved classification used by the organisation. |
+| Actions taken | Any approved actions already performed. |
+| Recommended next steps | What L2, the system owner, or another team should investigate or do next. |
+
+Only include information that is relevant and supported by evidence. Clearly distinguish confirmed facts from assumptions or items that still need verification.
+
+### 1.4 Example alert report
+
+**Scenario:** An L1 analyst investigates a suspicious login alert and finds evidence that the account may have been accessed by an unauthorised person.
+
+Example structure:
+
+> **Alert:** Unusual Login Location  
+> **Severity:** High  
+> **Affected account:** user01  
+> **Summary:** A login was detected from an unusual source location.
+>
+> **Investigation:** Reviewed the authentication events, source IP address, login timestamp, and other available account activity.
+>
+> **Findings:** The login location was unexpected. Additional account activity requires further investigation. The user has not yet confirmed whether the login was legitimate.
+>
+> **Verdict:** Suspected True Positive / pending further confirmation, according to the organisation's available classification options.
+>
+> **Recommended action:** Escalate to L2 for further investigation and follow the approved account-security response procedure.
+
+This is an illustrative example, not a real incident finding. In an actual report, replace the example details with the evidence collected during the investigation.
+
+---
+
+## 2. Alert Escalation
+
+### 2.1 What is alert escalation?
+
+**Alert Escalation** means sending an alert to a more experienced analyst or another responsible team because it needs deeper investigation, additional permissions, or actions beyond the current analyst's responsibility.
+
+In many SOC environments, L1 performs the initial review and L2 handles more complex investigations and supports remediation.
+
+### 2.2 When should an L1 analyst escalate an alert?
+
+Escalation may be required when:
+
+- The alert is confirmed as a True Positive and needs further action.
+- The activity is complex and requires deeper technical investigation.
+- The possible impact is serious.
+- L1 cannot confidently determine whether the activity is legitimate.
+- The required response is outside L1's authority.
+- The alert involves a critical system, sensitive data, or a potentially active breach.
+- The SOC's escalation policy specifically requires it.
+
+A True Positive does not always have to be escalated automatically. Follow the team's procedures and escalation criteria. Some confirmed threats may be handled by L1 under an approved process, while others need immediate escalation.
+
+### 2.3 Why is the alert report useful during escalation?
+
+When L1 escalates an alert, L2 needs to understand the investigation so far.
+
+A clear report gives L2:
+
+- The original alert context.
+- The affected user or system.
+- Relevant timestamps and indicators.
+- The logs and evidence already reviewed.
+- The findings and current verdict.
+- Actions already taken.
+- Questions or tasks that still need attention.
+
+This prevents L2 from having to repeat the entire initial investigation and helps the team respond more efficiently.
+
+### 2.4 Example escalation workflow
+
+**Scenario:** An L1 analyst receives a Potential Data Exfiltration alert.
+
+1. L1 reviews the alert description and identifies the affected host and user.
+2. L1 checks relevant network and endpoint logs.
+3. L1 finds evidence of a potentially unauthorised data transfer.
+4. L1 records the findings, timestamps, and relevant indicators in an alert report.
+5. L1 escalates the alert to L2 according to the SOC procedure.
+6. L2 performs deeper investigation and coordinates the required response or remediation.
+
+**Important:** L1 should not perform actions outside their permissions. Follow the incident-response and escalation procedures, especially when an active breach may be taking place.
+
+---
+
+## 3. Communication
+
+### 3.1 What is communication in a SOC?
+
+**Communication** means exchanging relevant information with other departments, system owners, users, or security team members during or after an investigation.
+
+Technical logs do not always provide the full business context. An activity may look suspicious but could have been authorised. The SOC analyst may need confirmation from the people responsible for the account, system, or business process.
+
+### 3.2 Why is communication important?
+
+Communication helps analysts:
+
+- Verify whether an activity was authorised.
+- Understand changes made to systems or accounts.
+- Obtain information that is not available in security logs.
+- Coordinate investigation and response activities.
+- Keep the appropriate teams informed.
+
+### 3.3 Examples of communication
+
+| Situation | Who to contact | What to confirm |
+|---|---|---|
+| A user account receives administrative privileges | IT team or system owner | Was the privilege change approved? |
+| A new employee's account is involved in unusual activity | HR, account owner, or authorised IT contact | Is the account and employment information consistent with the activity? |
+| A server is accessed by an unfamiliar administrator | IT team or server owner | Was the access expected and authorised? |
+| A user reports a suspicious email | Affected user or email administrator | Did the user open the email, click a link, or open an attachment? |
+| A planned system change triggers an alert | System owner or change-management team | Was the change scheduled and approved? |
+
+### 3.4 Example – Confirming administrative privileges
+
+**Scenario:** An alert reports that an employee account was granted administrator privileges.
+
+The L1 analyst should not immediately assume that this is malicious.
+
+The analyst can:
+
+1. Review the account and privilege-change logs.
+2. Record the account name, affected system, and timestamp.
+3. Contact the authorised IT team or system owner through the approved channel.
+4. Ask whether the privilege change was approved.
+5. Record the response and supporting information.
+6. Use the collected evidence to continue the investigation and determine the appropriate verdict or escalation.
+
+If the change was approved, that information may support a legitimate explanation. If it was not approved, the activity may require escalation and response.
+
+### 3.5 Communication best practices
+
+- Contact only people who need to know.
+- Use approved company communication channels.
+- Share only information relevant to the investigation.
+- Include useful details such as timestamps, usernames, hostnames, and ticket references when appropriate.
+- Keep a record of important responses in the alert or incident ticket.
+- Do not disclose sensitive security information to unauthorised people.
+- Do not treat an unverified verbal explanation as conclusive proof; correlate it with available evidence and approved records.
+
+---
+
+## 4. How Reporting, Escalation, and Communication Work Together
+
+These three concepts support one another.
+
+| Concept | Main question | Purpose |
+|---|---|---|
+| Alert Reporting | What did we investigate and find? | Records the evidence and findings. |
+| Alert Escalation | Who needs to investigate or act next? | Transfers the case to the appropriate level or team. |
+| Communication | Who can verify or provide more information? | Gets context and coordinates work. |
+
+### Combined example
+
+Imagine that an L1 analyst receives a Critical alert for Potential Data Exfiltration.
+
+**Step 1 – Triage:** L1 reviews the alert and investigates the affected host, user, and network activity.
+
+**Step 2 – Reporting:** L1 documents the timeline, logs reviewed, indicators, findings, and outstanding questions.
+
+**Step 3 – Escalation:** Because the activity may involve sensitive data and requires deeper investigation, L1 sends the alert to L2 using the approved process.
+
+**Step 4 – Communication:** The analyst or incident handler contacts the relevant system owner or IT team to confirm whether the observed transfer was authorised.
+
+**Step 5 – Further handling:** L2 uses the report and additional information to continue the investigation and coordinate response actions.
+
+---
+
+## 5. Practical Templates
+
+### 5.1 Alert report template
+
+Use this as a starting point and adapt it to your organisation's required format.
+
+**Alert details**
+- Alert name:
+- Alert reference:
+- Severity:
+- Alert time / event time:
+- Affected user or host:
+
+**Summary**
+- What activity triggered the alert?
+
+**Investigation**
+- Which logs and data sources were reviewed?
+- What checks were performed?
+
+**Evidence and findings**
+- Relevant timestamps:
+- IP addresses / domains / file hashes:
+- Processes / commands / account activity:
+- Other observations:
+
+**Verdict**
+- True Positive / False Positive / other approved classification:
+- Reason for verdict:
+
+**Actions and next steps**
+- Actions already taken:
+- Escalated to:
+- Additional information required:
+- Recommended next steps:
+
+### 5.2 Escalation handover template
+
+> **Subject:** Escalation – [Alert Name] – [Severity]
+>
+> **Affected entity:** [User / Host / Resource]
+>
+> **Summary:** [Brief description of the detected activity.]
+>
+> **Investigation completed:** [List the main checks and data sources reviewed.]
+>
+> **Evidence:** [Include relevant timestamps, indicators, and findings.]
+>
+> **Current assessment:** [Verdict or uncertainty, based on the available evidence.]
+>
+> **Reason for escalation:** [Explain why L2 or another team is required.]
+>
+> **Requested next step:** [Specify what needs further investigation or action.]
+
+### 5.3 Communication request template
+
+> Hello [Team / System Owner],
+>
+> The SOC team is reviewing an alert involving [account / host / activity] at [date and time].
+>
+> Could you please confirm whether [specific activity or change] was authorised or expected?
+>
+> **Relevant details:**
+> - Account / host:
+> - Date and time:
+> - Activity:
+> - Alert or ticket reference:
+>
+> Please provide any relevant change request or approval reference, if available.
+>
+> Thank you.
+
+Do not send sensitive information through an unapproved channel. Use the organisation's communication and information-handling policies.
+
+---
+
+## 6. Key Terms
+
+| Term | Simple meaning |
+|---|---|
+| Alert Reporting | Writing down the investigation, evidence, and findings. |
+| Alert Escalation | Sending an alert to a senior analyst or responsible team for further work. |
+| Communication | Contacting relevant people or departments to verify activity or coordinate work. |
+| SOC L1 | The first level of security alert review and initial investigation. |
+| SOC L2 | A more advanced level that handles deeper investigation and supports response. |
+| True Positive | An alert confirmed to represent real malicious or unauthorised activity. |
+| False Positive | An alert determined not to represent a genuine security threat. |
+| Remediation | Actions taken to fix a security issue or reduce its impact. |
+| Evidence | Information that supports or challenges an investigation conclusion. |
+| System Owner | The person or team responsible for a system or resource. |
+| Handover | Passing investigation context and responsibility to another analyst or team. |
+
+---
+
+## 7. Final Summary
+
+Remember the three main concepts:
+
+1. **Reporting:** Document what happened, what you checked, what evidence you found, and what you concluded.
+2. **Escalation:** Pass the alert to L2 or another responsible team when further investigation or action is required.
+3. **Communication:** Contact relevant departments or system owners to verify activity and obtain additional context.
+
+A simple way to remember the relationship is:
+
+**Investigate → Report → Escalate when needed → Communicate → Continue response**
+
+As a SOC L1 analyst, your job is not only to identify suspicious activity. You must also communicate your findings clearly so that the right people can make informed decisions and respond appropriately.
+
+**Most important lesson:** A good investigation is useful only when its findings are documented accurately and passed to the people who need them.
