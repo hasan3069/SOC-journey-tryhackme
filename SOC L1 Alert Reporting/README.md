@@ -560,3 +560,110 @@ An L1 analyst investigates a phishing alert and finds evidence that a user enter
 - **Escalating an alert:** L1 formally hands over an alert that needs deeper investigation or action.
 
 These can overlap: an L1 analyst may request L2 support while escalating the alert.
+
+
+## 10. Crisis Communication in a SOC
+
+Reporting and escalation may sound straightforward, but real SOC investigations do not always go according to plan. L2 may be unavailable, systems may stop working, or an analyst may discover that an earlier decision was incorrect.
+
+**Crisis Communication** means having predefined instructions that tell SOC analysts whom to contact, how to communicate, and what actions to take during urgent or unexpected security incidents.
+
+SOC teams should maintain crisis communication procedures and emergency contact details so analysts can respond quickly.
+
+## 11. Important Communication Cases
+
+### Case 1: L2 is unavailable during a critical alert
+
+**Situation:** You receive a critical alert that requires immediate escalation. You contact L2, but they do not respond for 30 minutes.
+
+**What should you do?**
+
+1. Check the SOC emergency contact list.
+2. Try calling L2 directly.
+3. If L2 is unavailable, contact L3.
+4. If L3 is unavailable, contact your SOC manager.
+
+**Why?** A critical incident should not wait indefinitely because one analyst is unavailable. Follow the escalation chain defined by your organization.
+
+### Case 2: A Slack or Teams account may be compromised
+
+**Situation:** An alert indicates that an employee's Slack or Microsoft Teams account may have been compromised. You need to verify whether the login was legitimate.
+
+**What should you do?**
+
+Contact the affected employee using an alternative communication method, such as a phone call.
+
+**Why?** If the account is compromised, the attacker may be reading messages or pretending to be the employee. Contacting them through the breached account could expose your investigation or allow the attacker to mislead you.
+
+### Case 3: Too many alerts arrive at once
+
+**Situation:** Your SIEM suddenly generates a large number of alerts, including some critical alerts.
+
+**What should you do?**
+
+1. Prioritise alerts according to your SOC's triage workflow.
+2. Investigate critical alerts first, considering actual impact and urgency.
+3. Inform the L2 analyst on shift about the alert volume.
+4. Ask for additional support if required.
+
+**Why?** This may indicate a major attack, a widespread security issue, or a detection-system problem. L2 needs to know that the team is experiencing an unusually high workload.
+
+### Case 4: You discover that you misclassified an alert
+
+**Situation:** You closed an alert as a False Positive. A few days later, you realise that the activity may actually have been malicious.
+
+**What should you do?**
+
+1. Immediately contact your L2 analyst.
+2. Explain what you originally investigated.
+3. Describe what new information made you question your verdict.
+4. Share the relevant evidence and ask for further investigation.
+
+**Why?** Threat actors sometimes remain inside a compromised environment for days or weeks before causing visible damage. A delayed discovery can still be important.
+
+**Remember:** Never hide an investigation mistake. Reporting it quickly can help prevent a larger security incident.
+
+### Case 5: SIEM logs are not searchable or parsed correctly
+
+**Situation:** You receive an alert, but the SIEM cannot properly parse or search the related logs.
+
+**What should you do?**
+
+1. Investigate whatever information is available.
+2. Do not simply skip or close the alert.
+3. Inform your L2 analyst or SOC engineer about the problem.
+4. Document the missing or incorrectly parsed log information.
+
+**Why?** Incorrect log parsing can hide important evidence. The issue might be technical, but it can also prevent the SOC from detecting malicious activity.
+
+## 12. Communication by L2
+
+When L2 receives an alert involving a serious incident, their responsibilities can extend beyond technical investigation.
+
+**Example: Suspected data leak**
+
+1. L1 investigates the alert, documents the evidence, and escalates it to L2.
+2. L2 performs deeper investigation and may initiate a **DFIR (Digital Forensics and Incident Response)** process.
+3. L2 may involve the **Legal department** to understand legal obligations and potential regulatory requirements.
+4. L2 may contact the **Public Relations (PR) department** to coordinate external communication.
+5. Other departments may be involved depending on the incident.
+
+**Important distinction:**
+
+- **L1:** Initial investigation, documentation, and escalation.
+- **L2:** Deeper investigation and coordination of additional response activities.
+- **Legal:** Helps manage legal responsibilities and regulatory requirements.
+- **PR:** Helps manage communication with customers, media, and the public.
+
+L1 should not independently contact customers, media, or law enforcement unless the organization's procedures specifically authorize it.
+
+## 13. Crisis Communication Quick Checklist
+
+- Know where the SOC emergency contact list is stored.
+- Know the escalation chain: L2, L3, then manager, according to SOC procedures.
+- Never use a potentially compromised account to verify activity.
+- Inform L2 when alert volume becomes overwhelming.
+- Report an incorrect verdict immediately when discovered.
+- Do not skip an alert because SIEM logs are unavailable or incorrectly parsed.
+- Document communication, decisions, and evidence.
+- Follow the organization's incident response and communication procedures.
