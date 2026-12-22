@@ -326,3 +326,165 @@ A simple way to remember the relationship is:
 As a SOC L1 analyst, your job is not only to identify suspicious activity. You must also communicate your findings clearly so that the right people can make informed decisions and respond appropriately.
 
 **Most important lesson:** A good investigation is useful only when its findings are documented accurately and passed to the people who need them.
+
+
+---
+
+## 4. Why Alert Reports Matter
+
+L1 analysts do more than mark alerts as True Positives or False Positives. Writing a useful report serves three important purposes.
+
+### 4.1 Provide context for escalation
+
+When an alert is escalated, the L2 analyst needs to understand what happened and what L1 has already investigated.
+
+A well-written report:
+
+- Saves time for L2 by reducing repeated investigation.
+- Gives L2 a clear summary of the activity.
+- Identifies the evidence already collected.
+- Explains what still needs to be checked.
+
+Without a report, L2 may have to start from the beginning to understand the alert.
+
+### 4.2 Save findings for the records
+
+Security logs may only be retained for a limited period. The room notes that raw SIEM logs may be stored for around **3–12 months**, while alerts may be retained indefinitely, depending on the organisation and its retention policy.
+
+For this reason, important investigation context should be recorded in the alert or its associated report. This can preserve useful information after the original raw logs are no longer available.
+
+Include relevant details such as:
+
+- Important timestamps.
+- Affected users and devices.
+- IP addresses, domains, file hashes, or process names.
+- Logs and evidence reviewed.
+- Findings and the reason for the verdict.
+- Actions taken and recommended next steps.
+
+**Important:** Actual retention periods vary by organisation, system, storage limits, and legal or regulatory requirements. Follow the organisation's retention policy.
+
+### 4.3 Improve investigation skills
+
+Writing a report also improves an analyst's technical understanding.
+
+If you cannot explain an alert and your conclusion in simple, clear language, you may not fully understand the activity or the evidence.
+
+Report writing helps L1 analysts practise:
+
+- Summarising technical activity.
+- Separating facts from assumptions.
+- Explaining why an alert is suspicious or benign.
+- Connecting evidence to a verdict.
+- Communicating findings to other teams.
+
+---
+
+## 5. Alert Report Format – The Five Ws
+
+A useful way to structure an alert report is the **Five Ws** approach:
+
+**Who, What, When, Where, and Why.**
+
+Imagine that you are an L2 analyst, a DFIR team member, or an IT professional who receives the report. These five questions help you understand the alert and the L1 analyst's conclusion.
+
+| W | Question | What to include |
+|---|---|---|
+| **Who** | Who performed or was involved in the activity? | Username, account, employee, or other relevant identity. |
+| **What** | What happened? | The exact action or sequence of events, such as a login, command execution, or file download. |
+| **When** | When did it happen? | Exact start and end times where available, including date and timezone. |
+| **Where** | Where did it happen? | Device, hostname, source or destination IP, website, or other relevant location. |
+| **Why** | Why did you reach this verdict? | The reasoning and evidence that support the final classification. |
+
+### 5.1 Who
+
+Identify the user or account involved in the activity.
+
+Examples:
+
+- Which user logged in?
+- Which account executed the command?
+- Who downloaded the file?
+
+Do not assume that the account owner personally performed the activity. An account may have been used by someone else.
+
+### 5.2 What
+
+Describe the exact action or sequence of events.
+
+Examples:
+
+- A user logged in from an unusual location.
+- A PowerShell command was executed.
+- A file was downloaded.
+- A process attempted to connect to an external IP address.
+
+Use specific details from the logs instead of vague statements such as "something suspicious happened."
+
+### 5.3 When
+
+Record when the suspicious activity started and ended, if those times are available.
+
+Include:
+
+- Date.
+- Time.
+- Timezone.
+- Relevant event timestamps.
+
+Remember that **Event Time** and **Alert Time** may be different. Event Time refers to when the activity happened, while Alert Time refers to when the security solution generated the alert.
+
+### 5.4 Where
+
+Identify the systems and locations involved.
+
+Examples:
+
+- Affected hostname or endpoint.
+- Source IP address.
+- Destination IP address.
+- Website or domain.
+- Cloud resource or application.
+
+Include enough information for another analyst to locate the relevant activity.
+
+### 5.5 Why
+
+Explain the reasoning behind your final verdict. This is especially important because it shows how you reached your conclusion.
+
+For example:
+
+- Which evidence supports a True Positive?
+- Was the activity confirmed as authorised?
+- Were related suspicious events identified?
+- What evidence supports a False Positive?
+- Is more information needed before a confident conclusion can be reached?
+
+Do not write only "True Positive" or "False Positive." Explain the evidence that supports the decision.
+
+### 5.6 Five Ws example
+
+**Illustrative scenario:** A suspicious PowerShell execution alert is generated.
+
+| Five W | Example report detail |
+|---|---|
+| Who | Account: `user01` |
+| What | PowerShell executed a command that requires investigation. |
+| When | 22 December 2026, 10:30 UTC (illustrative timestamp). |
+| Where | Hostname: `WORKSTATION-01` |
+| Why | The command and surrounding events were unusual. Further evidence is required before confirming whether the activity was malicious. |
+
+This is only an example of report structure. Replace the details with actual evidence from the investigation. Do not select a final verdict unless the evidence supports it.
+
+### 5.7 Five Ws reporting checklist
+
+Before submitting or escalating an alert report, check:
+
+- [ ] **Who:** Have I identified the relevant user or account?
+- [ ] **What:** Have I explained the exact action or event sequence?
+- [ ] **When:** Have I included the relevant date and timestamps?
+- [ ] **Where:** Have I identified the affected device, IP address, website, or resource?
+- [ ] **Why:** Have I explained the reasoning behind my verdict using evidence?
+
+A report that answers all five questions gives the next analyst useful context and makes the investigation easier to continue.
+
