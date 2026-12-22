@@ -488,3 +488,75 @@ Before submitting or escalating an alert report, check:
 
 A report that answers all five questions gives the next analyst useful context and makes the investigation easier to continue.
 
+
+
+## 6. When Should an L1 Analyst Escalate an Alert?
+
+After investigating an alert, deciding its verdict, and writing the alert report, the L1 analyst must decide whether the alert needs to be escalated to Level 2 (L2).
+
+**Escalation** means transferring an alert or investigation to a more experienced analyst who can perform deeper investigation or take further action.
+
+An L1 analyst should generally escalate an alert in these situations:
+
+1. **Major cyberattack:** The alert may indicate a serious attack that requires deeper investigation or Digital Forensics and Incident Response (DFIR).
+2. **Remediation required:** Actions such as malware removal, host isolation, or password reset are needed.
+3. **Communication required:** The incident requires communication with customers, business partners, management, or law enforcement.
+4. **L1 needs help:** The analyst does not fully understand the alert or needs guidance from a senior analyst.
+
+**Important:** It is better to ask L2 for help than to blindly close an alert that you do not understand. Follow your SOC's escalation procedures.
+
+## 7. Escalation Steps
+
+In many SOC teams, escalation involves these basic steps:
+
+1. Reassign the alert to the L2 analyst who is currently on shift.
+2. Notify the L2 analyst through the company's communication channel, such as Microsoft Teams or Slack, or speak to them directly.
+3. Ensure the alert report contains the investigation findings and relevant evidence.
+
+Some SOC teams require a formal written escalation request with additional fields. Always follow your organization's procedures.
+
+### What happens after escalation?
+
+- L2 receives the alert and reads the L1 report.
+- L2 may contact L1 if anything needs clarification.
+- L2 investigates the alert further.
+- L2 validates whether the alert is a True Positive.
+- L2 communicates with other departments when necessary.
+- For major incidents, L2 may initiate a formal Incident Response process.
+
+## 8. Requesting L2 Support
+
+L1 analysts can request senior support whenever they are unsure how to interpret or investigate an alert. This is especially important for new analysts.
+
+A typical support flow is:
+
+1. L1 explains the alert and what has already been checked.
+2. L1 asks L2 for guidance or assistance.
+3. L2 accepts the request and helps with the investigation.
+4. L2 may explain the relevant investigation technique or procedure so L1 can learn from the case.
+
+Requesting support is not a failure. It helps prevent incorrect verdicts and improves the analyst's knowledge.
+
+## 9. SOC Dashboard Escalation Workflow
+
+A typical dashboard workflow is:
+
+1. Move the alert to **In Progress** and investigate it.
+2. Write the alert report and set the verdict, for example, **True Positive**, when supported by evidence.
+3. If escalation is required, assign the alert to the L2 analyst on shift.
+4. L2 receives a notification and begins the next stage of investigation using the L1 report.
+
+### Practical Example
+
+An L1 analyst investigates a phishing alert and finds evidence that a user entered their credentials on a suspicious website.
+
+- **L1 actions:** Review the alert, collect evidence, document the affected user, time, URL, and relevant events, then record the verdict.
+- **Escalation:** Assign the alert to the L2 analyst and notify them.
+- **L2 actions:** Investigate further and coordinate the required response, such as credential reset, according to the organization's procedures.
+
+### Key Difference
+
+- **Requesting support:** L1 asks L2 for help because something is unclear.
+- **Escalating an alert:** L1 formally hands over an alert that needs deeper investigation or action.
+
+These can overlap: an L1 analyst may request L2 support while escalating the alert.
