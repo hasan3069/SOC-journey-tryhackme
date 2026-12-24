@@ -215,3 +215,166 @@ An L1 analyst can use both inventories:
 - Always combine inventory information with actual event evidence before deciding whether an alert is legitimate or malicious.
 
 **Main takeaway:** Alerts show activity; identity and asset inventories provide the organisational context needed to investigate that activity correctly.
+
+
+---
+
+## 7. SOC Workbooks (Playbooks, Runbooks, and Workflows)
+
+### 7.1 What Is a SOC Workbook?
+
+A **SOC workbook** is a structured document that defines the steps an analyst should follow to investigate and respond to a particular security threat.
+
+It may also be called a **playbook**, **runbook**, or **workflow**. Organisations sometimes use these terms differently, but they all describe documented procedures for handling tasks or incidents.
+
+Senior analysts often prepare workbooks to guide L1 analysts, who may not yet have experience with every attack scenario.
+
+Workbooks help analysts:
+
+- Follow a consistent investigation process.
+- Avoid missing important checks.
+- Reduce mistakes during alert triage.
+- Make decisions based on evidence.
+- Know when and how to escalate an alert.
+
+**Example:** When investigating an unusual login, an analyst might forget to check the user's normal working hours or review activity after the login. A workbook reminds the analyst to complete these checks before reaching a verdict.
+
+### 7.2 Example: Unusual Login Location Workbook
+
+Imagine an alert reports that an employee logged into the corporate VPN from an unexpected country. The analyst must determine whether the login is legitimate or suspicious.
+
+A typical workbook divides the investigation into three logical stages:
+
+#### Stage 1: Enrichment
+
+**Enrichment** means collecting additional information about the user, IP address, and environment.
+
+Possible checks:
+
+- Look up the user's identity, job role, and location in an HR system such as BambooHR.
+- Check the user's normal working hours and expected locations.
+- Investigate the source IP using threat-intelligence resources.
+- Check whether the IP is associated with suspicious or malicious activity.
+
+An unusual country or a threat-intelligence match is a warning sign, not proof by itself.
+
+#### Stage 2: Investigation
+
+Use the collected context and SIEM logs to understand the login.
+
+For example, in Splunk:
+
+- When did the login occur?
+- Was it successful or failed?
+- What was the source IP?
+- Was there suspicious activity before the login?
+- What happened after the login?
+- Does the activity match the user's normal behaviour?
+
+Use the evidence to decide whether the login was expected.
+
+#### Stage 3: Escalation
+
+Choose the next action according to the evidence and your organisation's procedures:
+
+- **Expected activity:** Document the findings and close the alert if permitted.
+- **Suspicious activity:** Escalate it to L2 with the relevant evidence and investigation report.
+- **Unclear activity:** Request L2 support or contact the user through an approved, secure communication method when required.
+
+| Stage | Main purpose | Example resources |
+|---|---|---|
+| Enrichment | Collect context about the user and IP | BambooHR, threat intelligence |
+| Investigation | Analyse login events and related activity | Splunk, SIEM |
+| Escalation | Decide the next action or request support | L2 analyst, approved user communication |
+
+**Important:** A workbook guides the analyst; it does not automatically make the verdict. The analyst must still assess the evidence.
+
+---
+
+## 8. Different Approaches to Building Workbooks
+
+SOC teams do not all build workbooks in the same way. Their approach depends on their organisation, security tools, team size, and level of automation.
+
+### 8.1 Complex and Detailed Workbooks
+
+Some teams maintain hundreds of detailed workbooks, sometimes one for each detection rule or alert type.
+
+These may include:
+
+- Detailed investigation instructions.
+- Specific SIEM queries.
+- Decision points and conditions.
+- Remediation instructions.
+- Automated actions through SOAR platforms.
+
+**Example: Malware detection**
+
+A detailed workbook may guide the analyst to:
+
+1. Identify the affected endpoint.
+2. Identify the logged-in user.
+3. Examine the detected file.
+4. Analyse the process that executed it.
+5. Search for related suspicious activity.
+6. Determine whether endpoint isolation is required under the approved procedure.
+7. Escalate to L2 when necessary.
+
+These workbooks can resemble SOAR playbooks, although some steps may still require a human analyst.
+
+### 8.2 Simple and High-Level Workbooks
+
+Other teams create only a few general workbooks for common attack categories, such as:
+
+- Phishing.
+- Malware detection.
+- Unusual login locations.
+- Suspicious PowerShell activity.
+- Data exfiltration.
+
+These workbooks provide general guidance rather than explaining every action in detail. L1 analysts use their knowledge and judgement to choose the appropriate queries and investigation techniques.
+
+**Example: Unusual login**
+
+A high-level workbook may ask the analyst to:
+
+1. Verify the user's identity.
+2. Analyse the source IP.
+3. Review login history.
+4. Investigate related activity.
+5. Make a verdict based on evidence.
+6. Escalate when necessary.
+
+### 8.3 Modular Investigation: What an L1 Analyst Should Know
+
+Regardless of the workbook style used by the SOC, an L1 analyst should know how to divide an investigation into smaller, manageable blocks. This is called a **modular investigation**.
+
+A general investigation can be organised into these blocks:
+
+| Block | Purpose |
+|---|---|
+| 1. Alert Review | Understand what triggered the alert and what activity was detected. |
+| 2. Enrichment | Collect user, host, IP, and other relevant context. |
+| 3. Investigation | Analyse logs and related activity to understand what happened. |
+| 4. Verdict | Decide whether the activity is malicious, legitimate, or still unclear. |
+| 5. Action | Close the alert, escalate it, or follow an approved response procedure. |
+| 6. Documentation | Record the evidence, checks performed, and findings. |
+
+**Practical example: Malware alert**
+
+- **Alert Review:** Identify which device triggered the alert.
+- **Enrichment:** Find the device owner and learn what the device is used for.
+- **Investigation:** Examine the detected file, the process that executed it, and any related activity.
+- **Verdict:** Decide whether the detection is genuine or a false positive, based on evidence.
+- **Action:** Follow the approved response procedure and escalate if required.
+- **Documentation:** Record the investigation and its findings.
+
+### 8.4 Key Takeaways
+
+- Workbooks provide structured steps for investigating specific threats.
+- Some SOC teams use detailed workbooks for many detection rules; others use a small number of high-level guides.
+- Complex workbooks may include SIEM queries, decision points, remediation steps, and SOAR automation.
+- High-level workbooks rely more on the analyst's experience and judgement.
+- L1 analysts should break investigations into logical blocks and follow a consistent process.
+- A workbook supports decision-making; it does not replace evidence or analyst judgement.
+
+**Main takeaway:** A good L1 analyst does not investigate randomly. They follow a structured process, collect evidence, make a justified verdict, take the permitted action, and document the findings.
